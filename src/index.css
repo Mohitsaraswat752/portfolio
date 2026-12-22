@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme Tokens (RGB channels for Tailwind opacity modifiers) ── */
+:root {
+  --color-background: 246 248 252;    /* #F6F8FC */
+  --color-surface: 255 255 255;       /* #FFFFFF */
+  --color-border: 217 225 238;        /* #D9E1EE */
+  --color-text: 15 23 42;             /* #0F172A */
+  --color-muted: 71 85 105;           /* #475569 */
+  --color-accent: 15 118 110;         /* #0F766E */
+  --color-text-on-accent: 255 255 255;/* #FFFFFF */
+  --color-warning: 180 83 9;          /* #B45309 — high-contrast amber for Modified state */
+  --color-shadow: 15 23 42;           /* #0F172A */
+}
+
+html.dark {
+  --color-background: 11 18 32;       /* #0B1220 */
+  --color-surface: 19 28 46;          /* #131C2E */
+  --color-border: 37 50 74;           /* #25324A */
+  --color-text: 230 237 247;          /* #E6EDF7 */
+  --color-muted: 154 168 191;         /* #9AA8BF */
+  --color-accent: 45 212 191;         /* #2DD4BF */
+  --color-text-on-accent: 6 32 28;    /* #06201C */
+  --color-warning: 251 191 36;        /* #FBBF24 — high-contrast amber for Modified state */
+  --color-shadow: 2 6 23;             /* #020617 */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    font-size: 16px;
+    background-color: rgb(var(--color-background));
+    color: rgb(var(--color-text));
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: rgb(var(--color-background));
+    color: rgb(var(--color-text));
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    overflow-x: clip;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+    color: rgb(var(--color-text));
+  }
+
+  /* Clear, accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-accent));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-accent));
+    color: rgb(var(--color-text-on-accent));
+  }
+}
+
+/* Subtle theme-aware border/surface transition */
+header,
+section,
+footer,
+article {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background-color: rgb(var(--color-background));
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background-color: rgb(var(--color-border));
+  border: 2px solid rgb(var(--color-background));
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--color-muted));
+}
+
+/* Subtle blueprint-dot accent strictly for the reserved screenshot placeholder */
+.screenshot-frame {
+  background-color: rgb(var(--color-background));
+  background-image: radial-gradient(
+    rgb(var(--color-border)) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
