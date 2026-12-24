@@ -1,22 +1,22 @@
 /*
  * Centralized portfolio data.
- * All external URLs and project details reflect verified repositories.
+ * All external URLs, stats, and project details come from verified sources.
  */
 
 export const personal = {
   name: 'Mohit Saraswat',
-  role: 'Aspiring Software Engineer | Full-Stack Developer',
-  bio: `I'm a B.Tech student passionate about Java, problem-solving, and building practical web applications. I'm developing my full-stack skills and preparing for software engineering opportunities.`,
+  role: 'Full-stack (MERN) and Java developer with a cyber security focus',
+  availability: 'Open to software engineering internships',
   github: 'https://github.com/Mohitsaraswat752',
   linkedin: 'https://www.linkedin.com/in/mohit-saraswat-363918303/',
   email: 'mohitsaraswat7521@gmail.com',
-  resumeUrl: null, // Add a real resume file path when available (e.g. '/resume.pdf')
+  resumeUrl: '/resume.pdf',
 };
 
 export const about = {
   paragraphs: [
-    `I'm pursuing B.Tech in Cyber Security with AI at GLA University, Mathura. I practice Data Structures and Algorithms using Java and am learning full-stack development with the MERN stack.`,
-    `I have a keen interest in backend development, system design fundamentals, and practical software engineering. I enjoy solving coding problems and building clean, reliable web applications.`,
+    `I'm a third-year B.Tech student in Cyber Security with AI at GLA University, Mathura. I practice Data Structures and Algorithms regularly in Java and build full-stack web applications with the MERN stack.`,
+    `My focus is on backend development, secure authentication, system design fundamentals, and writing clean, maintainable code for practical tools.`,
   ],
 };
 
@@ -51,21 +51,30 @@ export const featuredProject = {
   title: 'Student Task Manager',
   appTitle: 'TaskFlow – Student Pro',
   status: 'Completed',
-  description:
-    'A full-stack task management application that helps students organize study goals, manage tasks, and focus on priorities with authenticated REST APIs.',
+  problem:
+    'Students need one private place to organize coursework, deadlines, and priorities without losing track of overdue tasks.',
   features: [
-    'User registration and login',
-    'Password hashing using bcryptjs',
-    'JWT authentication',
-    'Protected routes and APIs',
-    'Per-user task management',
-    'Create, update and delete tasks',
+    'User registration and login with bcryptjs password hashing',
+    'JWT authentication protecting routes and REST APIs',
+    'Per-user task creation, editing, completion, and deletion',
+    'Priority levels, due dates, search, filtering, and sorting',
   ],
   techStack: ['React', 'Node.js', 'Express.js', 'MongoDB'],
   liveDemo: 'https://student-task-manager-1-eyj5.onrender.com/',
   liveDemoNote: 'The demo may take a little while to load on first visit.',
   github: 'https://github.com/Mohitsaraswat752/student-task-manager',
-  screenshot: null, // Replace with actual screenshot path (e.g. '/taskflow-screenshot.png')
+  screenshots: [
+    {
+      src: '/taskflow-login.png',
+      label: 'Login',
+      alt: 'Student Task Manager login screen with email and password sign-in form',
+    },
+    {
+      src: '/taskflow-register.png',
+      label: 'Register',
+      alt: 'Student Task Manager registration screen with name, email, and password fields',
+    },
+  ],
 };
 
 export const mediumProjects = [
@@ -73,13 +82,14 @@ export const mediumProjects = [
     title: 'Real-Time File Integrity Monitor',
     status: 'In Progress',
     label: 'Group Project',
-    description:
-      'A Java-based file monitoring tool designed to detect unexpected file changes using OS-level file-system events and SHA-256 cryptographic hashes.',
-    points: [
-      'Monitors files and folders.',
-      'Detects file creation, modification and deletion.',
-      'Saves file integrity baselines.',
-      'Compares file hashes to identify changes.',
+    myRole: null, // Add specific personal contribution once confirmed
+    problem:
+      'Unexpected or unauthorized file edits inside sensitive folders often go unnoticed without automated integrity verification.',
+    features: [
+      'Monitors folders in real time via Java NIO WatchService',
+      'Generates and stores SHA-256 baseline snapshots',
+      'Detects file creation, modification, and deletion events',
+      'Compares current file hashes against the saved baseline',
     ],
     techStack: ['Java', 'Java NIO', 'SHA-256'],
     github: 'https://github.com/Mohitsaraswat752/file-integrity-monitor-java',
@@ -88,13 +98,13 @@ export const mediumProjects = [
     title: 'DSA Mentor AI',
     status: 'In Progress',
     label: null,
-    description:
-      'A web-based study assistant that takes a pasted LeetCode problem and uses the Gemini API to structure a guided problem-solving breakdown.',
-    points: [
-      'Accepts pasted LeetCode problems for AI analysis.',
-      'Shows a concise hint and optimal approach outline.',
-      'Generates a Java solution with a short explanation.',
-      'Extracts time and space complexity estimates.',
+    problem:
+      'Jumping straight to full solutions makes DSA practice less effective; learners benefit from structured hints before reading code.',
+    features: [
+      'Accepts pasted LeetCode problems for Gemini API analysis',
+      'Displays a short hint and step-by-step approach first',
+      'Generates a Java solution with a concise explanation',
+      'Extracts time and space complexity estimates',
     ],
     techStack: ['HTML', 'CSS', 'JavaScript', 'Gemini API'],
     github: 'https://github.com/Mohitsaraswat752/dsa-mentor-ai',
@@ -105,8 +115,13 @@ export const mediumProjects = [
 export const moreProjects = [
   {
     title: 'Weather App',
-    description:
-      'Fetches and displays a city’s current metric temperature and weather description using the OpenWeatherMap API, with an error message when a city is not found.',
+    problem:
+      'Provides a quick lookup for current weather conditions in any city without clutter.',
+    features: [
+      'Search by city name using the OpenWeatherMap API',
+      'Displays metric temperature and weather description',
+      'Shows an error message when a city is not found',
+    ],
     techStack: ['HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/Mohitsaraswat752/Weather-App',
   },
@@ -119,16 +134,23 @@ export const codingProfiles = {
     url: 'https://leetcode.com/u/mohit7521/',
     description:
       'Consistently practising Data Structures and Algorithms and improving problem-solving skills.',
-    screenshot: '/leetcode-profile.jpg',
-    screenshotAlt:
-      'LeetCode profile snapshot for mohit7521 showing contest rating, global ranking, badges, solved problems breakdown, and submission activity heatmap.',
+    asOf: 'December 2026',
+    stats: {
+      totalSolved: 616,
+      easy: 352,
+      medium: 247,
+      hard: 17,
+      activeDays: 318,
+      maxStreak: 53,
+    },
   },
 };
 
 export const education = {
   institution: 'GLA University, Mathura',
   degree: 'B.Tech, Cyber Security with AI',
-  status: 'Currently in third year',
+  status: 'Currently in third year (5th Semester)',
+  expectedGraduation: '2028',
 };
 
 export const navLinks = [

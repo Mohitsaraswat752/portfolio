@@ -73,21 +73,21 @@ export default function FileIntegrityChecker() {
   const statusMeta = {
     initial: {
       label: 'No baseline saved',
-      detail: 'Click Save Baseline to snapshot this hash.',
+      detail: 'Click Save Baseline to snapshot the current hash.',
       Icon: Shield,
       className: 'border-border bg-background text-muted',
     },
     unchanged: {
-      label: 'Unchanged',
+      label: 'File unchanged',
       detail: 'Current SHA-256 digest matches the saved baseline.',
       Icon: ShieldCheck,
-      className: 'border-accent/40 bg-accent/10 text-accent',
+      className: 'border-success/45 bg-success/10 text-success',
     },
     modified: {
-      label: 'Modified',
+      label: 'File modified',
       detail: 'Current SHA-256 digest differs from the saved baseline.',
       Icon: ShieldAlert,
-      className: 'border-warning/40 bg-warning/10 text-warning',
+      className: 'border-danger/45 bg-danger/10 text-danger',
     },
   };
 
@@ -111,6 +111,10 @@ export default function FileIntegrityChecker() {
       </div>
 
       <div className="space-y-4 p-4 sm:p-5">
+        <p className="text-sm leading-relaxed text-muted">
+          Save a baseline, then change one character.
+        </p>
+
         {!cryptoSupported || hashError ? (
           <div
             role="alert"
@@ -178,7 +182,7 @@ export default function FileIntegrityChecker() {
               )}
             </div>
 
-            {/* Status indicator */}
+            {/* Status indicator (icon + text + semantic green/red border & tint) */}
             <div
               role="status"
               aria-live="polite"
@@ -189,7 +193,7 @@ export default function FileIntegrityChecker() {
                 <p className="text-sm font-semibold leading-snug">
                   {activeStatus.label}
                 </p>
-                <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                <p className="mt-0.5 text-xs leading-relaxed text-foreground/80">
                   {activeStatus.detail}
                 </p>
               </div>

@@ -11,7 +11,9 @@
   --color-muted: 71 85 105;           /* #475569 */
   --color-accent: 15 118 110;         /* #0F766E */
   --color-text-on-accent: 255 255 255;/* #FFFFFF */
-  --color-warning: 180 83 9;          /* #B45309 — high-contrast amber for Modified state */
+  --color-success: 21 128 61;         /* #15803D — accessible green for File unchanged */
+  --color-danger: 185 28 28;          /* #B91C1C — accessible red for File modified */
+  --color-warning: 180 83 9;          /* #B45309 — accessible amber for environment alerts */
   --color-shadow: 15 23 42;           /* #0F172A */
 }
 
@@ -23,7 +25,9 @@ html.dark {
   --color-muted: 154 168 191;         /* #9AA8BF */
   --color-accent: 45 212 191;         /* #2DD4BF */
   --color-text-on-accent: 6 32 28;    /* #06201C */
-  --color-warning: 251 191 36;        /* #FBBF24 — high-contrast amber for Modified state */
+  --color-success: 74 222 128;        /* #4ADE80 — accessible green for File unchanged */
+  --color-danger: 248 113 113;        /* #F87171 — accessible red for File modified */
+  --color-warning: 251 191 36;        /* #FBBF24 — accessible amber for environment alerts */
   --color-shadow: 2 6 23;             /* #020617 */
 }
 

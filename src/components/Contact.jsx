@@ -29,22 +29,19 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
+      className="px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
-        <div>
-          <p className="font-mono text-sm font-medium text-accent">06</p>
-          <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Let&apos;s Connect
-          </h2>
-        </div>
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-[200px_1fr] lg:gap-12">
+        <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          Let&apos;s Connect
+        </h2>
 
         <div className="max-w-3xl">
           <p className="text-lg leading-relaxed text-muted">
             Open to software engineering internships and collaboration
           </p>
 
-          <ul className="mt-8 divide-y divide-border border-y border-border">
+          <ul className="mt-6 divide-y divide-border border-y border-border">
             {contactItems.map(({ label, value, href, Icon, external }) => (
               <li key={label}>
                 <a
